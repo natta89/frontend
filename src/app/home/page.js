@@ -1,10 +1,13 @@
-import Link from 'next/link'
-
+import React from 'react'
+import Herosection from './components/Herosection'
+import Cardsection from './components/Cardsection'
+import Footersection from './components/Footersection'
 export default function Home() {
   return (
     <div>
-      <center><Link href="/home">Home</Link> | <Link href="/about">About</Link> | <Link href="/service">Service</Link> | <Link href="/contact">Contact</Link></center>
-     <hr></hr>
-      <center>home page </center></div>
-  );
+    <Herosection />
+    <Cardsection />
+    <Footersection />
+    </div>
+  )
 }

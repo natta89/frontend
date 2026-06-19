@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+// 1. นำเข้า Navigation เข้ามา
+import Navigation from "./components/Navigation"; 
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +24,15 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* 2. ใส่ Navigation ไว้ด้านบนสุดของ body */}
+        <Navigation />
+        
+        {/* 3. ส่วน main ควรมี pt (padding-top) เพื่อไม่ให้เนื้อหาถูก Header บัง */}
+        <main className="flex-grow pt-20">
+          {children}
+        </main>
+      </body>
     </html>
   );
 }
